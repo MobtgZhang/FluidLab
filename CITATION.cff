@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite FluidLab and record the Git revision and case configuration used in your analysis."
+title: FluidLab
+type: software
+authors:
+  - family-names: Zhang
+    given-names: Geng
+repository-code: https://github.com/MobtgZhang/FluidLab
+license: MIT
+abstract: "An Octave laboratory for two-dimensional computational fluid dynamics and reproducible scientific visualization."
