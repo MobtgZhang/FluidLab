@@ -1,5 +1,5 @@
-# FL03 · Burgers 方程
+# FL03 · Burgers' Equation
 
-`run_fluidlab('burgers_equation')` 求解单位周期区间的 `q_t+(q²/2)_x=nu q_xx`。局部 Lax–Friedrichs 通量与中心黏性项组合。初值及参考解由 Cole–Hopf 公式从正余弦热模态构造，再用对数势的面差得到单元均值。输出光滑解误差与守恒诊断。
+`run_fluidlab('burgers_equation')` solves `q_t+(q²/2)_x=nu q_xx` on the unit periodic interval. It combines a local Lax–Friedrichs flux with a centered viscous term. The initial condition and reference solution are constructed from sine and cosine heat modes using the Cole–Hopf formula; cell averages are then obtained from face differences of the logarithmic potential. The case reports smooth-solution error and conservation diagnostics.
 
-设置 `cfg.experiment.profile='riemann'` 求解无黏问题。初值在区间中间一半取 1，在其余单元取 0。用相遇前的稀疏波与激波解析解作参考，并将右侧激波的数值速度与 Rankine–Hugoniot 速度 0.5 对照。
+Set `cfg.experiment.profile='riemann'` to solve the inviscid problem. The initial condition is 1 on the middle half of the interval and 0 in the remaining cells. Before the waves interact, compare against the analytical rarefaction and shock solution, and compare the measured speed of the right-moving shock with the Rankine–Hugoniot speed of 0.5.

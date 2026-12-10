@@ -1,19 +1,19 @@
-# 验证记录
+# Verification Record
 
-本地环境为 Ubuntu 26.04.1 LTS、GNU Octave 11.1.0。`make doctor` 将运行时信息写入 `results/doctor.txt`。`make verify` 生成 `results/verification/summary.md`、收敛 CSV 和可复算的 MAT 数据。`make benchmark` 写入 `results/benchmarks/`。
+The local environment is Ubuntu 26.04.1 LTS with GNU Octave 11.1.0. `make doctor` writes runtime information to `results/doctor.txt`. `make verify` generates `results/verification/summary.md`, convergence CSV files, and reproducible MAT data. `make benchmark` writes outputs under `results/benchmarks/`.
 
-| 验收 | 本地实测 |
+| Check | Local measurement |
 |---|---|
-| V01、V02 | 随机非方形网格校验 `A=-DG`、离散伴随及投影恒等式；7 个 Poisson 方法通过小规模制造解残差目标。大型基准中个别平滑迭代达到迭代上限，CSV 逐行标记结果。 |
-| V03 | 128² Taylor–Green 最大 RMS 散度 `3.70e-15`。 |
-| V04、V05 | 迎风平滑对流观测阶 `0.9718`，热扩散 `1.9998`，MUSCL 光滑单调内部 `1.9527`。周期正弦 MUSCL 为 `1.7544`，低于 `1.8`。通量限制器在极值附近改变模板。 |
-| V06 | 对照半离散热方程，Euler、RK2、SSPRK3 观测阶 `1.0032`、`2.0040`、`3.0042`。 |
-| V07、V11 | 周期守恒测试及检查点恢复通过。恢复后染料、粒子及状态和连续运行一致。 |
-| V08 | 128²、MUSCL + RK2、`ν=0.1`、`t=1`，Taylor–Green 能量衰减比相对误差 `6.10e-5`。 |
-| V09，Re 100 | 48²、`t=35`，Ghia 原坐标上的 `u/v` RMS 误差为 `0.0018752 / 0.0039999`，最大稳态动量残差 `9.28e-10`，两条中心线达到 `0.02` 目标。 |
-| V09，Re 400 | 64²、`t=50`，`u/v` RMS 误差为 `0.0030463 / 0.03428`，稳态动量残差为 `1.09e-6`。敏感性计算单独省略 `x=0.9063` 的原表点得到 `v` RMS 误差 `0.0022007`，完整表的 `v` 结果仍高于目标。 |
-| V09，Re 1000 | 64²、`t=80`，`u/v` RMS 误差为 `0.0094064 / 0.0062445`，稳态动量残差为 `5.42e-6`。单网格结果仍需分辨率复核。 |
-| V10 | DFG 2D-2 定量验收待执行。当前圆柱报告提供阶梯几何下的力系数估算和瞬态频谱。 |
-| V12 | `make gallery` 由 Octave 计算结果生成图与帧，工作区 `results/gallery/` 保存命令所需的配置及数据。 |
+| V01, V02 | Random non-square grids verify `A=-DG`, the discrete adjoint, and the projection identity. All seven Poisson methods meet the manufactured-solution residual target on small problems. Some smooth iterative methods reach their iteration limit in larger benchmarks; each outcome is marked in the CSV. |
+| V03 | Maximum RMS divergence for the 128² Taylor–Green case: `3.70e-15`. |
+| V04, V05 | Observed orders: `0.9718` for smooth advection with upwind, `1.9998` for heat diffusion, and `1.9527` for MUSCL in a smooth monotone interior region. Periodic-sine MUSCL gives `1.7544`, below the `1.8` target. The flux limiter changes the stencil near extrema. |
+| V06 | Against the semi-discrete heat equation, observed orders for Euler, RK2, and SSPRK3 are `1.0032`, `2.0040`, and `3.0042`. |
+| V07, V11 | Periodic conservation tests and checkpoint recovery pass. Dye, particles, and state after restart agree with uninterrupted execution. |
+| V08 | For Taylor–Green at 128² with MUSCL + RK2, `ν=0.1`, and `t=1`, the relative error in the energy-decay ratio is `6.10e-5`. |
+| V09, Re 100 | At 48² and `t=35`, RMS errors in `u/v` at the original Ghia coordinates are `0.0018752 / 0.0039999`; the maximum steady momentum residual is `9.28e-10`. Both centerlines meet the `0.02` target. |
+| V09, Re 400 | At 64² and `t=50`, RMS errors in `u/v` are `0.0030463 / 0.03428`, and the steady momentum residual is `1.09e-6`. A sensitivity run omitting the original table point at `x=0.9063` gives a `v` RMS error of `0.0022007`; the full-table `v` result remains above target. |
+| V09, Re 1000 | At 64² and `t=80`, RMS errors in `u/v` are `0.0094064 / 0.0062445`, and the steady momentum residual is `5.42e-6`. The single-grid result still requires a resolution study. |
+| V10 | Quantitative DFG 2D-2 acceptance remains pending. The current cylinder report provides force-coefficient estimates and transient spectra for the stair-step geometry. |
+| V12 | `make gallery` generates figures and frames from Octave results; `results/gallery/` stores the configuration and data needed to reproduce them. |
 
-Re 400 和 Re 1000 可分别使用 `benchmark_cavity(64,400,50)` 和 `benchmark_cavity(64,1000,80)` 复算。GUI 在 Xvfb 的 Qt 工具包下验证单步、导出及继续运行，静态图集使用 gnuplot 导出。本机 Docker 镜像站 DNS 解析失败，直连 Docker Hub 超时。GitHub Actions 容器流程配置见项目工作流。
+Re 400 and Re 1000 can be reproduced with `benchmark_cavity(64,400,50)` and `benchmark_cavity(64,1000,80)`, respectively. The GUI's single-step, export, and resume actions were tested with the Qt toolkit under Xvfb; static gallery figures were exported with gnuplot. DNS resolution for the local Docker mirror failed, and direct connections to Docker Hub timed out. The GitHub Actions container workflow is configured in the project workflow directory.

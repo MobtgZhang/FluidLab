@@ -1,3 +1,3 @@
-# FL07 · 阶梯圆柱尾迹
+# FL07 · Cylinder-Wake Flow with Stair-Step Geometry
 
-`run_fluidlab('cylinder_wake')` 使用 `4 × 1` 通道、圆心 `(0.9,0.5)`、半径 `0.15`、抛物线入口和半格零出口压力。阻升力通过面压力与切向速度估计，按入口平均速度及直径归一化。`benchmark_cylinder()` 保存输出时刻的力、瞬态升力谱和配置。本算例用于观察尾迹结构。DFG 2D-2 的几何、出口应力和力系数验证仍待实现。
+`run_fluidlab('cylinder_wake')` uses a `4 × 1` channel, a cylinder centered at `(0.9,0.5)` with radius `0.15`, a parabolic inlet, and zero pressure at a half-cell outlet location. Drag and lift are estimated from face pressure and tangential velocity, then normalized by the inlet mean velocity and cylinder diameter. `benchmark_cylinder()` saves forces at output times, the transient lift spectrum, and the configuration. This case is intended for qualitative observation of wake structure. DFG 2D-2 geometry, outlet stress, and force-coefficient verification remain to be implemented.

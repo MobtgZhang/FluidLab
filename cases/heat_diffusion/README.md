@@ -1,3 +1,3 @@
-# FL02 · 周期热扩散
+# FL02 · Periodic Heat Diffusion
 
-`run_fluidlab('heat_diffusion')` 用周期中心差分推进 `q_t=kappa q_xx`。默认单位区间、`kappa=0.03`，参考解为以 `exp(-kappa*(2*pi)^2*t)` 衰减的正弦。可选 `cfg.solver.integrator='cn'`。验证脚本对照连续解测空间误差，对照差分 Fourier 模态测时间误差。
+`run_fluidlab('heat_diffusion')` advances `q_t=kappa q_xx` using periodic centered differences. The default single-sine profile provides a clear baseline. Set `cfg.experiment.profile='multi_mode'` to combine Fourier modes 1, 3, and 5; each mode decays at its own rate. The `cfg.solver.integrator='cn'` option is available. The analysis compares against the exact continuous modal solution, making this case useful for studying multi-scale decay, discrete dispersion error, and spatial/temporal convergence.

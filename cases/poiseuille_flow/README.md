@@ -1,3 +1,3 @@
-# FL04 · 平行板 Poiseuille 流
+# FL04 · Plane Poiseuille Flow
 
-`run_fluidlab('poiseuille_flow')` 计算周期 x、静止无滑移 y 壁面的体力驱动流。初值为 `u=g*y*(H-y)/(2*nu)`、`v=0`，用已知剖面测试维持稳态的误差。报告流量与 `g*H³/(12*nu)` 对照、壁面剪切及未投影的动量 RHS。壁面剪切由相邻速度推算。
+`run_fluidlab('poiseuille_flow')` computes a body-force-driven flow with periodic boundaries in x and stationary no-slip walls in y. By default, it starts from the analytical parabolic profile to verify preservation of steady state. Set `cfg.experiment.initial='rest'` to start from rest; the analytical reference is the steady parabolic profile plus an odd-sine transient-decay series. The case reports numerical-to-analytical profile error, transient and steady flow rates, wall shear, and the momentum RHS. The start-up flow illustrates viscous-boundary-layer development without changing the default quick baseline.

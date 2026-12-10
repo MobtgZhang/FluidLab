@@ -1,3 +1,3 @@
-# FL12 · 二维周期衰减
+# FL12 · Two-Dimensional Periodic Decay
 
-`run_fluidlab('decaying_turbulence')` 从固定种子的带限随机涡量谱出发，在 `[0,2π]²` 周期域用连续 Fourier 波数推进。报告壳层能量与高波数涡量平方占比。该默认分辨率用于演示尺度演化和谱诊断。幂律与级联研究需要独立分辨率和谱通量证据。
+`run_fluidlab('decaying_turbulence')` starts from a band-limited random vorticity spectrum with a fixed seed and advances it using continuous Fourier wavenumbers on the periodic domain `[0,2π]²`. The default broadband spectrum can be changed to `cfg.experiment.spectrum='narrow_band'` to observe nonlinear spectral broadening from a narrow wavenumber band. Outputs include shell energy, kinetic-energy and enstrophy changes, and the high-wavenumber fraction. This resolution is intended only to demonstrate scale evolution; claims about power laws or cascades require resolution studies and spectral-flux evidence.

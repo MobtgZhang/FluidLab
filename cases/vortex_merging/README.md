@@ -1,3 +1,3 @@
-# FL09 · 周期涡对
+# FL09 · Periodic Vortex-Pair Interaction
 
-`run_fluidlab('vortex_merging')` 初始化两个同号 Gaussian 涡旋，从涡量减去空间平均，使用周期离散 Poisson 恢复顶点流函数，再离散求旋度得到面速度。输出环量与峰值涡量。是否在观察区间内发生合并取决于黏性、初始间距和分辨率。
+`run_fluidlab('vortex_merging')` initializes the flow from periodic vorticity, recovers the vertex streamfunction by solving a discrete Poisson equation, and obtains face velocities by taking a discrete curl. The default `interaction='co_rotating'` creates a same-sign vortex pair; set `cfg.experiment.interaction='dipole'` to study translation of an opposite-sign pair. `separation` is the vortex-center distance normalized by the domain length, `core_radius` is the normalized vortex-core radius, and `strength` controls the vorticity amplitude. Outputs include total/positive/negative circulation, peak vorticity, kinetic-energy and enstrophy ratios, and divergence. Whether the vortices actually merge depends on parameters, viscosity, and resolution; do not infer the outcome from the initial setup alone.

@@ -1,3 +1,3 @@
-# FL11 · Rayleigh–Bénard 对流
+# FL11 · Rayleigh–Bénard Convection
 
-`run_fluidlab('rayleigh_benard')` 使用扩散尺度、周期 x、上下恒温无滑移边界，底壁温度 1、顶壁 0。默认 `Ra=1000`、`Pr=1`，在 `1-y` 上叠加确定性扰动。设 `cfg.experiment.perturbation=0` 时，导热态应维持零速度且三项 Nu 为 1。短时图集输出瞬时 Nu，统计稳态 Nu 研究需更长时间和网格检查。
+`run_fluidlab('rayleigh_benard')` uses diffusion scaling, periodic boundaries in x, and isothermal no-slip walls, with bottom-wall temperature 1 and top-wall temperature 0. Defaults are `Ra=1000` and `Pr=1`; a deterministic perturbation is added to the conductive state. Set `perturbation`, `horizontal_mode`, and `secondary_mode` to construct different finite-domain perturbations. The analysis reports three instantaneous Nusselt-number estimates, their heat-flux disagreement, maximum speed, and temperature departure from the conductive state. With zero perturbation, the stationary conductive solution should be maintained; a short demonstration is not a substitute for statistically steady or critical-Rayleigh-number studies.

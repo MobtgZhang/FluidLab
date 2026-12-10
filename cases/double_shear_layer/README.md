@@ -1,3 +1,3 @@
-# FL08 · 周期双剪切层
+# FL08 · Periodic Double Shear Layer
 
-`run_fluidlab('double_shear_layer')` 在单位方形周期域初始化两个平滑剪切界面，并叠加可复现的横向正弦扰动。初值在离散 MAC 意义下无散。对比横向动能、涡量场与不同分辨率的演化。同样的有限观察时间不保证每种分辨率都形成涡卷。
+`run_fluidlab('double_shear_layer')` initializes two smooth shear interfaces in a unit-square periodic domain and adds a reproducible transverse sinusoidal perturbation. Adjust `cfg.experiment.shear_steepness`, `perturbation`, and `perturbation_mode` to study how initial layer thickness and perturbation wavenumber affect Kelvin–Helmholtz instability. The analysis reports transverse-energy amplification, kinetic-energy and enstrophy ratios, and maximum divergence. The initial condition is discretely divergence-free on the MAC grid; a finite observation time does not guarantee roll-up at every resolution.

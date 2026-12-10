@@ -1,3 +1,3 @@
-# FL10 · 染料与粒子输运
+# FL10 · Dye and Particle Transport
 
-`run_fluidlab('smoke_transport')` 在周期方形域用恒定速度输运 Gaussian 染料，加入常系数标量扩散与无质量粒子。对比 `upwind`、`muscl`、`semi_lagrangian`、`bfecc` 的质量和峰值变化。半拉格朗日及 BFECC 的质量误差与极值变化直接从输出诊断读取。
+`run_fluidlab('smoke_transport')` defaults to transporting Gaussian dye with a uniform velocity on a square periodic domain. Set `cfg.experiment.flow='vortex'` to use a discretely divergence-free vortex flow constructed from a periodic streamfunction, and set `cfg.experiment.scalar_profile='double_gaussian'` to observe shear, winding, and diffusion of two dye blobs. The analysis reports mass change, peak value, centroid, and second spatial covariance. Particles are massless tracers and do not model aerosol dynamics. Compare `upwind`, `muscl`, `semi_lagrangian`, and `bfecc`, subject to the configuration restrictions of trajectory-based transport methods.
