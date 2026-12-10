@@ -30,12 +30,17 @@ function field = exact(cfg,grid,time)
   switch cfg.experiment.profile
     case 'sine'
       field = sin(wave*position)*sin(wave*grid.dx/2)/(wave*grid.dx/2);
+    case 'multi_wave'
+      field = 0.65*sin(wave*position)*sin(wave*grid.dx/2)/(wave*grid.dx/2);
+      second = 3*wave;
+      field = field + 0.25*sin(second*position)*sin(second*grid.dx/2)/(second*grid.dx/2);
+      field = field + 0.10*cos(5*wave*position)*sin(5*wave*grid.dx/2)/(5*wave*grid.dx/2);
     case 'square'
       left = position-grid.dx/2;
       right = position+grid.dx/2;
       field = (primitive(right,grid.Lx)-primitive(left,grid.Lx))/grid.dx;
     otherwise
-      error('FluidLab:profile','Choose sine or square');
+      error('FluidLab:profile','Choose sine, multi_wave or square');
   end
 end
 

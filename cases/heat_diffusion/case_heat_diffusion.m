@@ -5,6 +5,7 @@ function value = case_heat_diffusion(action,cfg,grid,state,time)
       cfg.grid.Nx = 40;
       cfg.grid.Ny = 4;
       cfg.physics.kappa = 0.03;
+      cfg.experiment.profile = 'sine';
       value = cfg;
     case 'initialize'
       value = state;
@@ -21,6 +22,20 @@ function value = case_heat_diffusion(action,cfg,grid,state,time)
 end
 
 function field = exact(cfg,grid,time)
-  wave = 2*pi/grid.Lx;
-  field = sin(wave*grid.xc)*exp(-cfg.physics.kappa*wave^2*time);
+  if strcmp(cfg.experiment.profile,'sine')
+    modes = 1;
+    amplitudes = 1;
+  elseif strcmp(cfg.experiment.profile,'multi_mode')
+    modes = [1,3,5];
+    amplitudes = [1,0.35,0.15];
+  else
+    error('FluidLab:heat','Choose sine or multi_mode profile');
+  end
+  field = zeros(1,grid.Nx);
+  for index = 1:numel(modes)
+    wave = 2*pi*modes(index)/grid.Lx;
+    cellAverage = sin(wave*grid.dx/2)/(wave*grid.dx/2);
+    field = field + amplitudes(index)*cellAverage*sin(wave*grid.xc) ...
+            *exp(-cfg.physics.kappa*wave^2*time);
+  end
 end

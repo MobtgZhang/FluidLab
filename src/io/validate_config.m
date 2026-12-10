@@ -104,7 +104,43 @@ function cfg = validate_config(cfg)
   end
   if strcmp(cfg.case_id,'linear_advection')
     finite_vector(cfg.experiment.speed,1,'experiment.speed');
-    choose(cfg.experiment.profile,{'sine','square'},'experiment.profile');
+    choose(cfg.experiment.profile,{'sine','multi_wave','square'},'experiment.profile');
+  end
+  if strcmp(cfg.case_id,'heat_diffusion')
+    choose(cfg.experiment.profile,{'sine','multi_mode'},'experiment.profile');
+  end
+  if strcmp(cfg.case_id,'poiseuille_flow')
+    choose(cfg.experiment.initial,{'steady','rest'},'experiment.initial');
+  end
+  if strcmp(cfg.case_id,'smoke_transport')
+    choose(cfg.experiment.flow,{'uniform','vortex'},'experiment.flow');
+    choose(cfg.experiment.scalar_profile,{'gaussian','double_gaussian'},'experiment.scalar_profile');
+  end
+  if strcmp(cfg.case_id,'double_shear_layer')
+    positive(cfg.experiment.shear_steepness,'experiment.shear_steepness');
+    bounded(cfg.experiment.perturbation,0,Inf,'experiment.perturbation');
+    integral(cfg.experiment.perturbation_mode,1,'experiment.perturbation_mode');
+    if cfg.experiment.perturbation_mode > floor((cfg.grid.Nx-1)/2)
+      error('FluidLab:config','The shear perturbation mode must be resolved by the x grid');
+    end
+  end
+  if strcmp(cfg.case_id,'vortex_merging')
+    choose(cfg.experiment.interaction,{'co_rotating','dipole'},'experiment.interaction');
+    bounded(cfg.experiment.separation,0,0.5,'experiment.separation');
+    positive(cfg.experiment.core_radius,'experiment.core_radius');
+    positive(cfg.experiment.strength,'experiment.strength');
+  end
+  if strcmp(cfg.case_id,'rayleigh_benard')
+    bounded(cfg.experiment.perturbation,0,Inf,'experiment.perturbation');
+    integral(cfg.experiment.horizontal_mode,1,'experiment.horizontal_mode');
+    integral(cfg.experiment.secondary_mode,0,'experiment.secondary_mode');
+    if cfg.experiment.horizontal_mode > floor((cfg.grid.Nx-1)/2) || ...
+        cfg.experiment.secondary_mode > floor((cfg.grid.Nx-1)/2)
+      error('FluidLab:config','Convection perturbation modes must be resolved by the x grid');
+    end
+  end
+  if strcmp(cfg.case_id,'decaying_turbulence')
+    choose(cfg.experiment.spectrum,{'broadband','narrow_band'},'experiment.spectrum');
   end
   if strcmp(cfg.solver.backend,'scalar1d') && strcmp(cfg.solver.advection,'weno5') && cfg.grid.Nx < 5
     error('FluidLab:config','WENO5 requires Nx >= 5');
