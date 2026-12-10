@@ -1,0 +1,39 @@
+name: Octave CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  octave:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull Ubuntu 26.04 and record image digest
+        run: |
+          docker pull ubuntu:26.04
+          docker image inspect --format '{{json .RepoDigests}}' ubuntu:26.04
+      - name: Verify Octave numerical environment
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work ubuntu:26.04 bash -ec '
+            apt-get update
+            DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends octave make git
+            apt-cache policy octave
+            git config --global --add safe.directory /work
+            make doctor test demo
+          '
+      - name: Full analytical verification
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work ubuntu:26.04 bash -ec '
+            apt-get update
+            DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends octave make git
+            git config --global --add safe.directory /work
+            make verify
+          '
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fluidlab-verification
+          path: results/
