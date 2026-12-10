@@ -1,16 +1,34 @@
-# 数值方法与适用条件
+# Numerical Methods and Applicability
 
-| 方法 | 实现与边界 |
-|---|---|
-| MAC 投影 | 对固定法向速度使用齐次压力 Neumann。Euler 闭域可用 `formulation='incremental'`，预测时减去旧压力梯度，投影后把压力增量加到旧压力。开口 x 采用给定抛物线入口、外推预测出口速度和出口面零压力。修正后保留出口速度。 |
-| 动量对流 | 先在速度控制体各面构建平均质量通量，再用迎风值、MC 限制 MUSCL 或 WENO5-JS 重构乘积。壁面采用一次 ghost 反射。阶梯障碍物当前只允许迎风动量。 |
-| 标量输运 | 单元中心保守通量复用 MAC 速度。周期半拉格朗日用 RK2 回溯和双线性插值，BFECC 使用往返误差修正，二者使用 Euler 耦合。 |
-| 显式推进 | Euler、Heun RK2 与 SSPRK3。MAC 各 Euler 子阶段均投影，固定边界下作凸组合。状态中保存最后一个投影阶段的压力，速度时间阶不可直接用于压力。 |
-| WENO5 | 仅适用周期轴，要求至少 5 个单元。模拟入口要求 SSPRK3。无界限修正，需报告极值。 |
-| 扩散 | 压力算子使用 `D G`。速度及规则标量网格用中心差分。所有显式黏性项受扩散步长限制。周期 1D 热方程另支持差分符号的 Crank–Nicolson。 |
-| Poisson | 直接 Cholesky 缓存分解。Jacobi、GS、SOR 和对角 PCG 使用对称消元后的系统。FFT 使用差分正弦平方符号。多重网格使用双线性延拓、按网格比例缩放的转置限制和 Galerkin 粗化。奇数轴保留，无法继续粗化时直接解。 |
-| 伪谱 | 周期 Fourier 波数、2/3 去混叠、SSPRK3。展示速度由顶点流函数的离散旋度构造。涡量及能谱采用谱后端的原生 Fourier 场。 |
+This is the implementation-oriented summary. Mathematical derivations are in
+the [theory guide](../theory/README.md).
 
-每个 stencil 每步的工作量随网格单元数线性增长。FFT 求解复杂度为 `O(N log N)`。迭代耗时受矩阵条件数、预条件与迭代数影响。压力投影保存真实残差并在失败时抛错。规则闭域只移除舍入量级的 RHS 均值，并通过原完整系统复核求解结果。
+| Method | Implementation | Applicability and caveats |
+|---|---|---|
+| MAC projection | Staggered face velocities, cell pressure, `A = -D G` | Closed/periodic pressure needs compatibility and a gauge. Open x uses a zero-pressure outlet half-cell. |
+| Momentum advection | Conservative fluxes with upwind, MC MUSCL, or WENO5-JS | Upwind is first order; MUSCL limits near extrema; WENO requires periodic axes and at least five cells. |
+| Scalar transport | Conservative flux, midpoint semi-Lagrangian, or BFECC | Flux methods telescope conservatively. Interpolation methods diffuse and may drift in mass; BFECC may overshoot. |
+| Diffusion | Centred second differences and reflected/periodic ghosts | Explicit diffusion restricts `dt`; periodic 1D heat also provides a Crank--Nicolson update. |
+| Time integration | Forward Euler, Heun RK2, SSPRK3 | Every MAC stage is projected. Explicit viscosity remains time-step limited. |
+| Pressure solve | Direct, Jacobi, Gauss--Seidel, SOR, PCG, multigrid, FFT | FFT requires unmasked doubly periodic grid. Inspect the recomputed true residual. |
+| Boundary and geometry | Periodic, no-slip, prescribed inflow, extrapolated outflow, cell mask | Open outflow and stair-step obstacles are modelling approximations; forces need grid studies. |
+| Spectral backend | Fourier vorticity, stream-function recovery, two-thirds mask | Fully periodic and unmasked only; pressure is not evolved and viscosity is explicit. |
 
-阶梯圆柱通过相邻压力单元掩膜封闭固体通量，并把障碍物内速度固定为零。速度扩散模板及表面力估计依赖栅格，因此力系数需要进一步网格和模型验证。
+## Stability and resolution checklist
+
+1. Choose `dt` from both advection and diffusion estimates, then repeat with a
+   smaller step for sensitivity.
+2. Make pressure error small relative to truncation error and inspect divergence.
+3. Refine before interpreting wakes, wall layers, force coefficients, or
+   high-wave-number spectra.
+4. Report range violations for WENO, BFECC, and limiter-based transport.
+5. Use analytic cases to isolate spatial, temporal, and pressure-solver errors.
+
+## Cost model
+
+Local stencils cost work proportional to active cells per stage. A periodic FFT
+solve costs approximately \(O(N\log N)\), where \(N=N_xN_y\). Iterative
+solvers require roughly one sparse matrix-vector product per iteration, so
+cost depends on conditioning, preconditioning, and tolerance. Direct
+factorisation is reliable for repeated small systems but can become
+memory-bound as the grid grows.
