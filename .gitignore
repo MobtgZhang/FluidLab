@@ -1,0 +1,12 @@
+/push.sh
+/FluidLab.md
+/.plans/
+/results/
+/gallery/animations/*/
+/gallery/flow_fields/*.png
+/gallery/scientific_figures/*.png
+/gallery/scientific_figures/*.mat
+octave-workspace
+*.tmp
+*.asv
+*~
